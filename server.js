@@ -7,10 +7,17 @@ const pool = require("./src/dbconnection/db");
 const app = express();
 app.use(express.json());
 app.use(cookieParser());
-app.use(cors({
-  origin: process.env.FRONTEND_URL || "http://localhost:3000",
-  credentials: true,
-}));
+const allowedOrigins = [
+  "http://localhost:3000",
+  "https://emp-management-frontend-lovat.vercel.app",
+];
+
+app.use(
+  cors({
+    origin: allowedOrigins,
+    credentials: true,
+  })
+);
 
 app.get("/", (req, res) => res.json({ message: "Employee Management API is running" }));
 app.use("/api/auth", require("./src/routes/auth.routes"));
