@@ -2,6 +2,7 @@ const bcrypt = require("bcryptjs");
 const pool = require("../dbconnection/db");
 
 const employeeSelect = `
+
   SELECT e.id, u.id AS user_id, u.name, u.email, u.is_active,
          d.id AS department_id, d.department_name,
          e.designation, e.salary, e.phone, e.joining_date, e.created_at
