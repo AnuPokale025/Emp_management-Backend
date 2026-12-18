@@ -2,10 +2,14 @@ const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const pool = require("../dbconnection/db");
 
+const cookieSecurityOptions = () => ({
+  secure: process.env.NODE_ENV === "production" || process.env.COOKIE_SECURE === "true",
+  sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+});
+
 const cookieOptions = () => ({
   httpOnly: true,
-  secure: process.env.COOKIE_SECURE === "true",
-  sameSite: "lax",
+  ...cookieSecurityOptions(),
   maxAge: 24 * 60 * 60 * 1000,
   path: "/",
 });
@@ -80,8 +84,7 @@ exports.login = async (req, res) => {
 exports.logout = (req, res) => {
   res.clearCookie("token", {
     httpOnly: true,
-    secure: process.env.COOKIE_SECURE === "true",
-    sameSite: "lax",
+    ...cookieSecurityOptions(),
     path: "/",
   });
   res.json({ message: "Logged out successfully" });
