@@ -15,7 +15,7 @@ app.use(cookieParser());
 
 const allowedOrigins = [
   "http://localhost:3000",
-  "https://emp-management-frontend-lovat.vercel.app"
+  "https://emp-management-frontend-lovat.vercel.app/"
 ];
 
 app.use(
