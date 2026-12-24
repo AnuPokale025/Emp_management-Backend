@@ -6,11 +6,11 @@ const cors = require("cors");
 const cookieParser = require("cookie-parser");
 const pool = require("./src/dbconnection/db");
 
+
 const app = express();
 
 app.use(express.json());
 app.use(cookieParser());
-
 
 
 const allowedOrigins = [
@@ -42,12 +42,15 @@ app.get("/", (req, res) => {
 // Routes
 app.use("/api/auth", require("./src/routes/auth.routes"));
 app.use("/api/employees", require("./src/routes/employee.routes"));
+app.use("/api/dashboard", require("./src/routes/dashboard.routes"));
+app.use("/api/reports", require("./src/routes/report.routes"));
 
 // Error handling
 app.use((err, req, res, next) => {
   console.error("Server Error:", err.message);
 
   res.status(500).json({
+    
     message: "Internal server error"
   });
 });
