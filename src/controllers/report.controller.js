@@ -3,7 +3,7 @@ const pool = require("../dbconnection/db");
 // 1. Employee creates report
 const createReport = async (req, res) => {
     try {
-        const { subject, category, description, priority } = req.body;
+        const { subject, category, description, priority, date } = req.body;
 
         if (!subject || !category || !description) {
             return res.status(400).json({
@@ -14,15 +14,16 @@ const createReport = async (req, res) => {
 
         const result = await pool.query(
             `INSERT INTO employee_reports
-            (employee_id, subject, category, description, priority)
-            VALUES ($1, $2, $3, $4, $5)
+            (employee_id, subject, category, description, priority, date)
+            VALUES ($1, $2, $3, $4, $5, $6)
             RETURNING *`,
             [
                 req.user.id,
                 subject,
                 category,
                 description,
-                priority || "medium"
+                priority || "medium",
+                date
             ]
         );
 
@@ -64,6 +65,7 @@ const getMyReports = async (req, res) => {
         });
     }
 };
+
 
 
 // 3. Admin views all employee reports
@@ -150,5 +152,6 @@ module.exports = {
     createReport,
     getMyReports,
     getAllReports,
-    updateReport
+    updateReport,
+    
 };

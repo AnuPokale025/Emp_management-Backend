@@ -5,7 +5,9 @@ const {
     createReport,
     getMyReports,
     getAllReports,
-    updateReport
+    updateReport,
+    deleteReport,
+    deleteMyReport
 } = require("../controllers/report.controller");
 
 // Middleware imports
@@ -20,6 +22,7 @@ router.post(
     authorizeRoles("employee"),
     createReport
 );
+
 
 // Get employee's own reports
 router.get(
@@ -38,6 +41,7 @@ router.get(
     authorizeRoles("admin"),
     getAllReports
 );
+
 
 // Update report status
 router.patch(
